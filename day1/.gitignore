@@ -1,1 +1,6 @@
 input*.txt
+
+*.exe
+*.hi
+*.hs
+*.o
