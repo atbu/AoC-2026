@@ -6,37 +6,22 @@ import Text.Printf (printf)
 inputFile :: FilePath
 inputFile = "input2.txt"
 
-topThreeCommon :: [Int] -> [Int]
-topThreeCommon ids =
+three :: ([Int], Bool) -> [Int]
+three (ids, top) =
     let
         sortedIds = sort ids
 
         groupedIds = group sortedIds
 
-        frequencies = map (\g -> (length g, head g)) groupedIds
+        frequencies = map (\(x:xs) -> (1 + length xs, x)) groupedIds
 
-        sortedFreqs = sortOn (Down . fst) frequencies
+        sortedFreqs = case top of
+            True -> sortOn (Down . fst) frequencies
+            False -> sort frequencies
 
-        topThreePairs = take 3 sortedFreqs
+        threePairs = take 3 sortedFreqs
 
-        result = map snd topThreePairs
-    in
-        result
-
-bottomThreeCommon :: [Int] -> [Int]
-bottomThreeCommon ids =
-    let
-        sortedIds = sort ids
-
-        groupedIds = group sortedIds
-
-        frequencies = map (\g -> (length g, head g)) groupedIds
-
-        sortedFreqs = sort frequencies
-
-        bottomThreePairs = take 3 sortedFreqs
-
-        result = map snd bottomThreePairs
+        result = map snd threePairs
     in
         result
 
@@ -50,10 +35,10 @@ main = do
         ids :: [Int]
         ids = map read fileLines
 
-        topThree = topThreeCommon ids
-        bottomThree = bottomThreeCommon ids
+        topThree = three (ids, True)
+        bottomThree = three (ids, False)
 
         topProd = product topThree
         bottomProd = product bottomThree
 
-    printf "Product of top three: %d, product of bottom three: %d" topProd bottomProd
+    printf "Product of top three: %d, product of bottom three: %d" (topProd :: Int) (bottomProd :: Int)
