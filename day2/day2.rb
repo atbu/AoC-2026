@@ -59,8 +59,8 @@ def best_rearranged_program(program)
     rearranged_program << best[:letter]
     program_cost += best[:cost]
 
-    if program_instructions[best] == 1
-      program_instructions.delete(best)
+    if program_instructions[best[:letter]] == 1
+      program_instructions.delete(best[:letter])
     else
       program_instructions[best[:letter]] -= 1
     end
