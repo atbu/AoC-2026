@@ -4,7 +4,7 @@ import System.IO
 import Text.Printf (printf)
 
 inputFile :: FilePath
-inputFile = "input2.txt"
+inputFile = "input.txt"
 
 three :: ([Int], Bool) -> [Int]
 three (ids, top) =
